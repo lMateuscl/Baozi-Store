@@ -1,0 +1,22 @@
+package br.baozi.model;
+import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+@Entity
+public class Cliente {
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable=false)
+    private String nome;
+    @Column(nullable=false)
+    private LocalDate clienteDesde;
+    protected Cliente() {}
+    public Cliente(String nome, LocalDate clienteDesde) {
+        this.nome = nome;
+        this.clienteDesde = clienteDesde;
+    }
+    public Long getId() { return id; }
+    public String getNome() { return nome; }
+    public LocalDate getClienteDesde() { return clienteDesde; }
+}
